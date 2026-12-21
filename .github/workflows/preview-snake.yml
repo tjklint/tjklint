@@ -1,0 +1,23 @@
+# Contribution snake (Platane/snk). Writes preview/snake*.svg on the preview-cards branch only.
+name: Preview snake
+on:
+  workflow_dispatch:
+  push: {branches: ["preview-cards"], paths: [".github/workflows/preview-snake.yml"]}
+jobs:
+  snake:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: tjklint
+          outputs: |
+            preview/snake.svg
+            preview/snake-dark.svg?palette=github-dark
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add preview/snake*.svg
+          git commit -m "preview: snake" || exit 0
+          git pull --rebase && git push
