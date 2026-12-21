@@ -1,0 +1,24 @@
+# Trophies via ryo-ma's own action (the public vercel instance is down). Writes preview/trophy.svg.
+name: Preview trophy
+on:
+  workflow_dispatch:
+  push: {branches: ["preview-cards"], paths: [".github/workflows/preview-trophy.yml"]}
+jobs:
+  trophy:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p preview
+      - uses: ryo-ma/github-profile-trophy@master
+        with:
+          username: tjklint
+          output_path: preview/trophy.svg
+          token: ${{ secrets.README_STATS_PAT }}
+          theme: tokyonight
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add preview/trophy.svg
+          git commit -m "preview: trophy" || exit 0
+          git pull --rebase && git push
