@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">TJ Klint's GitHub Stats, Rank: A+</title>
-        <desc id="descId">Total Stars Earned: 299, Total Commits  (last year) : 2565, Total PRs: 2101, Total Issues: 323, Contributed to (last year): 6</desc>
+        <desc id="descId">Total Stars Earned: 300, Total Commits  (last year) : 2565, Total PRs: 2101, Total Issues: 323, Contributed to (last year): 6</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 15.31161918886622;
+        stroke-dashoffset: 15.277327005445956;
       }
     }
   
@@ -162,7 +162,7 @@
         x="219.01"
         y="12.5"
         data-testid="stars"
-      >299</text>
+      >300</text>
     </g>
   </g><g transform="translate(0, 25)">
     <g class="stagger" style="animation-delay: 600ms" transform="translate(25, 0)">
